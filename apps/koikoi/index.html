@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoiKoi 花牌</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#111;background:#f6f4ec;--black:#111;--red:#e52e2e;--blue:#0751c9;--yellow:#ffdb00}*{box-sizing:border-box}body{margin:0;min-width:320px;background:#efece1 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20347%20350%22%20preserveAspectRatio%3D%22none%22%3E%0A%20%20%3Cpath%20fill%3D%22%23f5f3e9%22%20d%3D%22M0%200h347v350H0z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23e5282d%22%20d%3D%22M0%200h149v193H0z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23f8f6ee%22%20d%3D%22M0%20193h149v157H0z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23f5f2dc%22%20d%3D%22M149%20193h173v145H149z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%2340567e%22%20d%3D%22M322%20193h25v65h-25z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23f5c94d%22%20d%3D%22M149%20338h96v12h-96z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23171717%22%20d%3D%22M245%20338h77v12h-77z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23181818%22%20stroke-width%3D%227%22%20d%3D%22M149%200v350M0%20193h347M322%20193v157M322%20259h25M149%20337h173%22%2F%3E%0A%3C%2Fsvg%3E") center / 100% 100% fixed no-repeat}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}body::before{content:"";position:fixed;inset:0;pointer-events:none;background:rgba(252,251,247,.10);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.arcade-link{display:inline-block;background:#f8f7f1;border:3px solid #111;padding:7px 12px;color:#111;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:12px}.arcade-link:hover{text-decoration:underline}
+.shell{position:relative;max-width:1080px;margin:auto;padding:20px 16px 36px}.hero{display:grid;grid-template-columns:14px 1fr 145px;border:4px solid #111;background:#111;gap:4px}.hero:before{content:"";background:var(--red)}.hero-main{background:#fbfaf5;padding:20px 24px}.hero small{font-weight:900;color:var(--blue)}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.07em;margin:4px 0}.hero p{margin:0;font-size:16px}.hero-art{display:grid;grid-template-columns:3fr 2fr 3fr;grid-template-rows:3fr 2fr;gap:4px;grid-template-areas:"blue blue yellow" "white red red"}.hero-art i:nth-child(1){grid-area:blue;background:var(--blue)}.hero-art i:nth-child(2){grid-area:yellow;background:var(--yellow)}.hero-art i:nth-child(3){grid-area:white;background:#fff}.hero-art i:nth-child(4){grid-area:red;background:var(--red)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blue);color:#fff;border:4px solid #111;border-top:0;padding:10px 15px;font-weight:800}.toolbar button,.action{background:var(--yellow);color:#111;border:3px solid #111;padding:7px 12px;font-weight:850}.status{background:#fff;border:4px solid #111;padding:12px 15px;margin:14px 0;font-weight:750;min-height:58px}.table{display:grid;grid-template-columns:1fr 230px;gap:12px}.panel{border:4px solid #111;background:#fff;padding:12px}.panel h2{font-size:16px;margin:0 0 10px}.cards{display:flex;flex-wrap:wrap;gap:8px;min-height:132px;align-content:start}.cards.hand{min-height:155px}.card{position:relative;width:76px;height:116px;border:3px solid #111;border-radius:5px;background:#fffdf6;padding:0;overflow:hidden;box-shadow:3px 4px 0 #1113;text-align:center;transition:transform .12s,box-shadow .12s}.card:hover:not(:disabled){transform:translateY(-5px)}.card.selected{outline:4px solid var(--yellow)}.card.match{outline:4px solid var(--blue)}.card:disabled{cursor:default}.card.back{background:#c6272f}.card.back:before{content:"花";display:grid;place-items:center;color:#fff;font-size:33px;font-weight:900;height:100%;border:3px solid #fff;margin:4px}.stack{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.side{display:flex;flex-direction:column;gap:12px}.score{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#111;border:4px solid #111}.score>div{background:var(--yellow);padding:12px;text-align:center;font-weight:800}.score>div+div{background:var(--red);color:#fff}.score strong{display:block;font-size:32px}.capture{font-size:14px;line-height:1.5}.capture p{margin:7px 0}.capture b{color:var(--blue)}.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:780px){.table,.lower{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.hero{grid-template-columns:12px 1fr 70px}.card{width:clamp(55px,12vw,76px);height:clamp(91px,18vw,116px)}}@media(max-width:520px){.side{grid-template-columns:1fr}.hero-main{padding:13px}.hero-art{display:none}.hero{grid-template-columns:10px 1fr}.cards{gap:6px}.panel{padding:9px}}
+.field-panel{margin-top:12px}.field-panel h2{display:flex;justify-content:space-between;align-items:center}.field-panel small{font-size:13px;color:#555}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.player-panel h2{font-size:22px;margin:0 0 12px}.player-panel h3{font-size:14px;margin:12px 0 8px;border-top:2px solid #111;padding-top:9px}.player-panel h3:first-of-type{margin-top:0;border:0;padding-top:0}.collected{min-height:90px}.collected .card{width:55px;height:82px}.yaku-status{font-size:13px;line-height:1.5;margin:8px 0 0;color:#0751c9;font-weight:750}.history{margin:12px 0;border:4px solid #111;background:#fff}.history summary{cursor:pointer;background:#ffdb00;padding:12px 15px;font-weight:900}.history summary span{float:right;font-size:13px}.history ol{margin:0;padding:8px 15px 10px 40px;max-height:300px;overflow:auto}.history li{padding:7px 0;border-bottom:1px solid #ccc;line-height:1.45}.history li:last-child{border:0}@media(max-width:780px){.players{grid-template-columns:1fr}}dialog{width:min(460px,calc(100% - 32px));border:4px solid #111;padding:24px;background:#fff;color:#111;box-shadow:12px 12px 0 #1117}dialog::backdrop{background:#1119;backdrop-filter:blur(3px)}dialog h2{font-size:28px;margin:0 0 10px}dialog p{line-height:1.6;margin:0 0 20px}.koi-actions{display:flex;gap:8px;flex-wrap:wrap}.koi-actions button{flex:1;min-width:150px;padding:12px;border:3px solid #111;font-weight:900;background:#ffdb00}.koi-actions button+button{background:#0751c9;color:#fff} 
+#order{padding:0;text-align:center;max-width:94vw}
+#order h2{background:var(--yellow);border-bottom:4px solid #111;padding:14px;font-size:24px}
+#order p{margin:14px 16px}
+#picks{display:flex;justify-content:center;gap:28px;padding:6px 0 18px}
+#picks section{display:grid;justify-items:center;gap:9px;font-weight:800}
+#picks .card{width:94px;height:138px;color:#111;opacity:1}
+#picks .back:before{height:calc(100% - 14px);font-family:serif;font-size:42px}
+#picks .back:hover{background:#ad141a}
+#picks .chosen{outline:4px solid var(--blue);outline-offset:2px}
+#begin{width:100%;background:var(--blue);color:white;padding:13px;border:0;border-top:4px solid #111;font-weight:850}
+#season{background:var(--yellow);color:#111;padding:4px 9px;border:2px solid #111}
+.toolbar{flex-wrap:wrap}
+.card.season .month{background:var(--yellow);color:#111}
+.card:disabled{opacity:1;color:#111}
+#opening{margin:10px 15px;font-size:14px}
+@media(max-width:480px){.toolbar{padding:8px;gap:5px;font-size:14px}.toolbar button{padding:5px}.toolbar #season{padding:4px}}
+
+.tools{display:flex;gap:6px}
+:is(#catalog,#help,#guide){background:white}
+:is(#catalog,#help,#guide):hover{background:var(--yellow)}
+:is(#rules,#roles,#album){width:min(560px,94vw);max-height:90dvh;padding:0;overscroll-behavior:contain}
+:is(#rules,#roles,#album) header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--yellow);border-bottom:4px solid #111;padding:9px 14px}
+:is(#rules,#roles,#album) h2{font-size:22px;margin:0}
+:is(#rules,#roles,#album) button{background:#111;color:white;padding:6px 14px;border:0;font-weight:800}
+#roles table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:clamp(14px,2vw,16px)}
+#roles th,#roles td{padding:7px 10px;border-bottom:1px solid #bbb;text-align:left}
+#roles th,#roles td{vertical-align:middle}
+#roles thead th:first-child{width:43%}
+#roles thead th:last-child{width:clamp(44px,10vw,62px)}
+#roles tbody th span{display:block;font-size:.9em;font-weight:400;line-height:1.45;margin-top:3px}
+#roles thead{background:var(--blue);color:white}
+#roles tr>:last-child{text-align:right;font-weight:850;white-space:nowrap}
+#roles tbody tr:first-child{background:#fff6be}
+#roles p{margin:0;padding:12px 14px;font-size:14px;border-top:2px solid #111}
+body:has(:is(#rules,#roles,#album)[open]){overflow:hidden}
+#rules ol{margin:14px 20px;padding-left:24px;font-size:16px;line-height:1.65}
+#rules li+li{margin-top:10px}
+#rules li::marker{color:var(--blue);font-weight:900}
+@media(max-width:540px){.toolbar .tools{width:100%}.tools button{flex:1;white-space:nowrap}}
+
+.card:not(.back){height:auto;display:flex;flex-direction:column;border-width:2px;background:#111}
+.card img{display:block;width:100%;aspect-ratio:960/1574;object-fit:contain;background:white;pointer-events:none}
+.card .month{display:block;width:100%;background:#111;color:white;font-size:12px;font-weight:850;line-height:19px;white-space:nowrap}
+.collected .card .month{font-size:10px;line-height:15px}
+#picks .card:not(.back){height:auto}
+@media(max-width:600px){.card .month{font-size:10px;line-height:16px}.card .month span{display:none}}
+
+
+#album{width:min(420px,94vw)}
+#album table{width:100%;table-layout:fixed;border-collapse:collapse}
+#album th,#album td{padding:5px 3px;text-align:center;border-bottom:2px solid #111}
+#album th{width:29%;background:var(--blue);color:white;font-size:clamp(13px,3.8vw,16px);border-right:2px solid #111}
+#album th.current{background:var(--yellow);color:#111}
+#album tr:last-child>*{border-bottom:0}
+#album img,#roles img{display:block;aspect-ratio:960/1574;object-fit:contain;border:1px solid #111}
+#album img{margin:auto;width:min(100%,49px)}
+#roles{width:min(610px,94vw)}
+#roles .examples{display:grid;grid-template-columns:repeat(5,minmax(0,44px));gap:4px;max-width:236px}
+#roles img{width:100%}
+@media(max-width:520px){
+  #roles th,#roles td{padding:7px 5px}
+  #roles .examples{gap:3px}
+}
+
+#result-score{background:var(--blue);color:white;padding:12px;text-align:center;font-size:26px;font-weight:900;margin:12px 0}
+body:has(#result[open]){overflow:hidden}
+@media(max-width:540px){.tools{gap:4px}.toolbar .tools button{padding:6px 3px;flex:auto}}
+</style>
+</head>
+<body><main class="shell"><a class="arcade-link" href="/play/">← 返回小游戏</a><header class="hero"><div class="hero-main"><small>MINI ARCADE / 05</small><h1>KoiKoi 花牌</h1><p>按月份配对，收集花牌，凑齐牌型得分。你与电脑轮流出牌。</p></div><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header><div class="toolbar"><span id="turn">准备开局</span><span id="season">旬待定</span><div class="tools"><button id="catalog" type="button" aria-haspopup="dialog" aria-controls="album">卡牌</button><button id="help" type="button" aria-haspopup="dialog" aria-controls="rules">玩法说明</button><button id="guide" type="button" aria-haspopup="dialog" aria-controls="roles">牌型</button><button id="restart" type="button">重新开局</button></div></div><div class="status" role="status" aria-live="polite" id="message"></div><section class="panel field-panel"><h2>场上的牌 <small id="deck-count"></small></h2><div class="cards" id="field"></div></section><div class="players"><section class="panel player-panel"><h2>你</h2><h3>手牌</h3><div class="cards hand" id="hand"></div><h3>已收集</h3><div class="cards collected" id="player-collected"></div><p class="yaku-status" id="player-capture">尚未成役</p></section><section class="panel player-panel"><h2>电脑</h2><h3>手牌</h3><div class="cards hand" id="computer-hand"></div><h3>已收集</h3><div class="cards collected" id="computer-collected"></div><p class="yaku-status" id="computer-capture">尚未成役</p></section></div><details class="history"><summary>出牌记录 <span id="log-count">0 回合</span></summary><p id="opening"></p><ol id="log"></ol></details></main><dialog id="order" aria-labelledby="order-heading">
+<h2 id="order-heading">抽牌定先手</h2>
+<p id="order-text" aria-live="polite"></p>
+<div id="picks"></div>
+<button type="button" id="begin" hidden>开始对局</button>
+</dialog><dialog id="koi-dialog" aria-labelledby="koi-title"><h2 id="koi-title">成役了！</h2><p id="koi-points"></p><div class="koi-actions"><button id="stop" type="button">不叫牌</button><button id="call-koi" type="button">叫牌</button></div></dialog>
+<dialog id="result" aria-labelledby="result-title">
+<h2 id="result-title"></h2>
+<div id="result-score"></div>
+<p id="result-detail"></p>
+<div class="koi-actions"><button id="review" autofocus>查看牌局</button><button id="again">重新开局</button></div>
+</dialog>
+<dialog id="album" aria-labelledby="album-title">
+<header><h2 id="album-title">卡牌图鉴</h2><form method="dialog"><button autofocus>关闭</button></form></header>
+<table aria-label="每月花牌"><tbody id="months"></tbody></table>
+</dialog>
+<dialog id="rules" aria-labelledby="rules-title">
+<header><h2 id="rules-title">玩法说明</h2><form method="dialog"><button autofocus>关闭</button></form></header>
+<ol><li>从两张暗牌中选一张，另一张归电脑。月份小的一方先手，同月重抽。定先后用的牌放回牌组重新洗牌。</li><li>每局随机指定一个月份，黄底月份标签标出对应的牌。集齐该月四张牌，达成「旬」，加 4 分。</li><li>点击一张手牌，再点击场上同月份的牌进行配对；若没有同月份牌，手牌直接放入场上。</li><li>随后自动从牌堆翻一张，按同样规则配对。电脑随后行动。</li><li>成役后，选择「叫牌」继续对局，或选择「不叫牌」立即结算。叫牌后，每次新成役或分数增加都可以再次叫牌。对手先成役则对手获胜。最后一张手牌成役自动结算，叫牌后至终局未再加分则平局。</li></ol>
+</dialog>
+<dialog id="roles" aria-labelledby="roles-title">
+<header><h2 id="roles-title">牌型与分数</h2><form method="dialog"><button autofocus>关闭</button></form></header>
+<table><thead><tr><th>牌型与成役条件</th><th>卡面示例</th><th>分数</th></tr></thead><tbody>
+<tr><th scope="row"><strong>旬</strong><span>集齐本局指定月份的 4 张牌</span></th><td><div class="examples"></div></td><td>4</td></tr>
+<tr><th scope="row"><strong>五光</strong><span>集齐全部 5 张光牌</span></th><td><div class="examples"></div></td><td>10</td></tr>
+<tr><th scope="row"><strong>四光</strong><span>4 张光牌，不含 11 月雨光</span></th><td><div class="examples"></div></td><td>8</td></tr>
+<tr><th scope="row"><strong>雨四光</strong><span>11 月雨光和另外 3 张光牌</span></th><td><div class="examples"></div></td><td>7</td></tr>
+<tr><th scope="row"><strong>三光</strong><span>3 张光牌，不含 11 月雨光</span></th><td><div class="examples"></div></td><td>5</td></tr>
+<tr><th scope="row"><strong>月见酒</strong><span>8 月芒光和 9 月菊酒杯</span></th><td><div class="examples"></div></td><td>5</td></tr>
+<tr><th scope="row"><strong>花见酒</strong><span>3 月樱光和 9 月菊酒杯</span></th><td><div class="examples"></div></td><td>5</td></tr>
+<tr><th scope="row"><strong>猪鹿蝶</strong><span>7 月猪、10 月鹿、6 月蝶</span></th><td><div class="examples"></div></td><td>5 起</td></tr>
+<tr><th scope="row"><strong>青短</strong><span>6、9、10 月的短册</span></th><td><div class="examples"></div></td><td>5 起</td></tr>
+<tr><th scope="row"><strong>赤短</strong><span>1、2、3 月的短册</span></th><td><div class="examples"></div></td><td>5 起</td></tr>
+<tr><th scope="row"><strong>种牌</strong><span>集齐 5 张种牌</span></th><td><div class="examples"></div></td><td>1 起</td></tr>
+<tr><th scope="row"><strong>短册</strong><span>集齐 5 张短册</span></th><td><div class="examples"></div></td><td>1 起</td></tr>
+<tr><th scope="row"><strong>小牌</strong><span>集齐 10 张小牌，菊酒杯也算小牌</span></th><td><div class="examples"></div></td><td>1 起</td></tr>
+</tbody></table>
+<p>光牌只计最高一项。标有“起”的牌型，每多一张同类牌加 1 分。猪鹿蝶替代种牌计分，青短或赤短替代短册计分。青短和赤短集齐共 10 分，额外短册每张加 1 分。</p>
+<p>基础分满 7 分翻倍。对手叫过牌再翻倍一次，多次叫牌不重复翻倍。</p>
+</dialog>
+<script src="./game.js"></script></body></html>
+
+
+
+
+
