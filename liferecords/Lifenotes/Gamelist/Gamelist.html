@@ -1,368 +1,224 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RD's Game Life - XBOX已购游戏总记录</title>
-  <style>
-    /* 1. 全局盒子模型重置，防止内边距撑破手机屏幕 */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD的Xbox游戏展示柜</title>
+<style>
+*{box-sizing:border-box}
 
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem;
-      line-height: 1.6;
-    }
-    .header {
-      text-align: center;
-      color: #16a34a; 
-      margin-bottom: 2rem;
-    }
-    .game-list {
-      margin: 2rem 0;
-      padding: 1rem;
-      background: #f0fdf4; 
-      border-radius: 8px;
-      /* 2. 核心优化：允许表格在屏幕过窄时横向滑动 */
-      overflow-x: auto;
-    }
-    
-    .filter-container {
-      text-align: right;
-      margin-bottom: 10px;
-      padding-right: 15px;
-      color: #166534;
-      font-weight: bold;
-    }
-    .filter-container select {
-      padding: 6px 12px;
-      border: 1px solid #86efac;
-      border-radius: 6px;
-      background-color: white;
-      color: #166534;
-      font-family: inherit;
-      cursor: pointer;
-      font-size: 0.9em;
-    }
-    .filter-container select:focus {
-      outline: none;
-      border-color: #16a34a;
-    }
+:root{--green:#107c10;--ink:#111;--line:4px;color:var(--ink);font:16px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;background:#fcfbf7;background-image:linear-gradient(#fcfbf7ad,#fcfbf7ad),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20279%20350%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23f4f3ed%22%20d%3D%22M0%200h279v350H0z%22%2F%3E%3Cpath%20fill%3D%22%23e44427%22%20d%3D%22M120%200h142v126H120z%22%2F%3E%3Cpath%20fill%3D%22%23ffda00%22%20d%3D%22M0%20126h120v177H0z%22%2F%3E%3Cpath%20fill%3D%22%23171717%22%20d%3D%22M120%20126h102v139H120z%22%2F%3E%3Cpath%20fill%3D%22%23234781%22%20d%3D%22M220%20263h59v87h-59z%22%2F%3E%3Cpath%20stroke%3D%22%23171717%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20d%3D%22M121%2018v282M13%2071h108M0%20126h263M262%2017v246M120%20263h159M220%20126v209M16%20300h204%22%2F%3E%3C%2Fsvg%3E");background-position:center;background-size:100% 100%;background-attachment:fixed;background-repeat:no-repeat;}
+main{width:min(92%,1280px);margin:auto;padding:clamp(16px,3vw,40px) 0}
+a{color:inherit;text-decoration:none}
+.back,footer a{display:inline-block;padding:6px 14px;background:#fff;color:var(--green);border:3px solid var(--ink);font-weight:700}
+.back:hover,footer a:hover{background:var(--green);color:white}
+header,.collection{border:var(--line) solid var(--ink);background:#fff}
+header{border-top-width:8px;margin:14px 0 clamp(16px,2.6vw,32px);text-align:center;padding:clamp(24px,3.5vw,48px) 10px}
+h1{font-size:clamp(22px,5.2vw,46px);line-height:1.22;color:var(--green);margin:0;letter-spacing:-.025em}
+.intro{margin:10px 0 0;color:#484848;font-size:clamp(14px,1.7vw,17px)}
+.toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:13px clamp(12px,2vw,24px);background:var(--green);color:white;border-bottom:var(--line) solid var(--ink)}
+.total{display:flex;align-items:center;gap:9px;font-size:clamp(16px,2vw,22px);font-weight:700}
+.total strong{font-size:1.6em;line-height:1.2;font-variant-numeric:tabular-nums}
+.search{position:relative;min-width:0}
+.toolbar select{height:44px;border:3px solid var(--ink);background:white;color:var(--ink);border-radius:0;font:inherit;font-weight:700;padding:0 8px;cursor:pointer;min-width:0}
+.search svg{position:absolute;left:13px;top:12px;width:20px;stroke:var(--green);pointer-events:none}
+input{width:100%;height:44px;border:3px solid var(--ink);background:white;border-radius:0;font:inherit;color:var(--ink);padding:0 12px 0 41px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+input:focus-visible,.toolbar select:focus-visible{outline-color:white}
+#shelf{display:grid;grid-template-columns:repeat(var(--columns,5),minmax(0,1fr));gap:0}
+.game{display:block;min-width:0;text-align:center;container-type:inline-size;border:0;background:white;padding:clamp(12px,1.6vw,22px);font:inherit;color:inherit;cursor:pointer;position:relative}
+.game:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset -2px 0 var(--ink),inset 0 -2px var(--ink)}
+#shelf{margin:0 -2px -2px 0}
+.game:hover,.game:focus-visible{color:var(--green);background:#eff8ef}
+.game:focus-visible{outline-offset:-6px}
+.case{--rim:#0d7c26;--light:#60b961;--dark:#064117;position:relative;display:block;padding:3% 2.3% 3% 4.8%;border-radius:3.6cqw 2.5cqw 2.5cqw 3.6cqw;background:linear-gradient(90deg,var(--dark),var(--light) 1.7%,var(--rim) 3.3%,var(--dark) 4.5%,var(--rim) 5%,var(--light) 96%,var(--rim) 99%,var(--dark));box-shadow:inset 0 1px 2px #ffffffcc,inset 0 -2px 2px #0005,0 2px 3px #0a3d1f33,0 8px 14px -5px #162e2166;transition:transform .18s}
+.case:before{content:"";position:absolute;inset:1% 2% 1% 4%;border-top:1px solid #fff7;border-bottom:1px solid #ffffff55;border-radius:2cqw;pointer-events:none}
+.sleeve{display:block;position:relative;background:var(--rim);overflow:hidden;border-radius:1cqw;box-shadow:0 0 0 1px #0003}
+.sleeve:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff3,transparent 2%,transparent 97%,#fff2),linear-gradient(120deg,#fff1 0%,transparent 35%)}
+.game:not(.legacy) .case{
+  border-radius:1.65cqw;
+  background:linear-gradient(90deg,#075e0d,#118317 1.5%,#087411 96%,#198c1e 98.5%,#065c0b);
+  box-shadow:inset 0 1px 1px #ffffff63,inset 0 -2px 2px #003b0a66,0 2px 3px #0a3d1f26,0 7px 12px -6px #142f1c66;
+}
+.game:not(.legacy) .case:before{inset:0.8% 1%;border-radius:1.2cqw}
+.game:not(.legacy) .sleeve{border-radius:0;box-shadow:0 1px 1px #ffffff21}
+.brand{position:absolute;top:0;left:0;z-index:1;width:18.4cqw;height:11.9cqw;background:linear-gradient(120deg,#129222,#24ab30);clip-path:polygon(0 0,100% 0,53% 100%,0 100%);color:white;pointer-events:none}
+.brand svg{position:absolute;left:2.2cqw;top:2.1cqw;height:7.5cqw;width:7.5cqw}
+.cover{display:block;width:100%;height:auto;object-fit:contain}
+.legacy .case{--rim:#78bd13;--light:#c1ed5c;--dark:#458a08}
+.legacy .brand{display:none}
 
-    table {
-      margin: 0 auto; 
-      border-collapse: separate;
-      border-spacing: 15px;
-      width: 100%; 
-      /* 保证表格被压缩时的最小宽度，防止文字挤成一团 */
-      min-width: 500px;
-    }
-    th, td {
-      padding: 15px; 
-      text-align: center; 
-    }
-    th {
-      border-bottom: 2px solid #86efac; 
-      color: #166534; 
-      cursor: pointer; 
-      user-select: none; 
-      transition: background-color 0.2s;
-      /* 修复图片中的折行问题：确保表头文字和箭头永远在同一行 */
-      white-space: nowrap; 
-    }
-    th:hover {
-      background-color: #dcfce7;
-      border-radius: 8px;
-    }
-    th::after {
-      content: ' \21D5'; 
-      font-size: 0.8em;
-      color: #86efac;
-      margin-left: 5px;
-    }
-    .year-divider td {
-      font-weight: bold;
-      color: #16a34a; 
-      font-size: 1.1em;
-      padding-top: 30px;
-      padding-bottom: 5px;
-      border-bottom: 1px dashed #bbf7d0; 
-    }
-    .footer-row td {
-      padding-top: 40px; 
-      color: #64748b; 
-      font-style: italic;
-    }
-    
-    .custom-link {
-      color: inherit; 
-      text-decoration: none; 
-      transition: color 0.2s ease, font-weight 0.2s ease;
-      display: inline-block;
-    }
-    .custom-link:hover {
-      color: #15803d; 
-      font-weight: bold;
-    }
-    .game-name-link {
-      border-bottom: 1px dotted #16a34a;
-    }
 
-    /* ========================================= */
-    /* 悬浮功能按钮样式 - 绿色主题匹配 */
-    /* ========================================= */
-    .floating-buttons {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 1000;
-    }
+.title{display:block;margin-top:12px;font-size:clamp(14px,7.6cqw,18px);line-height:1.45;font-weight:600;overflow-wrap:anywhere;text-wrap:balance}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.game:hover .case{transform:translateY(-4px)}}
+#empty{text-align:center;padding:32px}
 
-    .float-btn {
-      width: 48px;
-      height: 48px;
-      background-color: #16a34a; /* 匹配页面的草绿色 */
-      color: white;
-      border: none;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      opacity: 0.85;
-      position: relative;
-    }
-
-    .float-btn:hover {
-      background-color: #15803d; /* 悬停时深绿色 */
-      transform: translateY(-3px);
-      opacity: 1;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.4);
-    }
-
-    /* 电脑端鼠标悬浮时的文字提示 */
-    .float-btn::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      right: 60px;
-      background-color: rgba(0,0,0,0.7);
-      color: white;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .float-btn:hover::after {
-      opacity: 1;
-    }
-
-    /* 3. 响应式设计：针对手机和平板屏幕的优化 */
-    @media (max-width: 768px) {
-      body {
-        padding: 1rem; 
-      }
-      .game-list {
-        padding: 0.5rem; 
-      }
-      table {
-        border-spacing: 8px; 
-      }
-      th, td {
-        padding: 8px; 
-        font-size: 0.95rem; 
-      }
-      
-      /* 手机端调整悬浮按钮的大小和位置 */
-      .floating-buttons {
-        bottom: 20px;
-        right: 20px;
-      }
-      .float-btn {
-        width: 42px;
-        height: 42px;
-      }
-      .float-btn svg {
-        width: 20px;
-        height: 20px;
-      }
-      .float-btn::after {
-        display: none; 
-      }
-    }
-  </style>
-<link rel="stylesheet" href="/assets/css/return-link.css">
+footer{text-align:center;margin-top:20px}
+@media(max-width:1080px){#shelf{--columns:4}}
+@media(max-width:800px){#shelf{--columns:3}.title{font-size:clamp(13px,8cqw,16px);margin-top:9px}}
+@media(max-width:900px){
+  .toolbar{grid-template-columns:1fr 1fr;gap:10px}
+  .search{grid-column:1/-1;grid-row:2}
+  .total{grid-column:1/-1;justify-content:center}
+}
+@media(max-width:590px){
+  main{width:94%}
+  #shelf{--columns:2}
+  .toolbar{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .toolbar select{font-size:14px;padding:0 3px}
+  .search{width:100%}
+  .game{padding:11px 10px 13px}
+  .total{justify-content:center}
+}
+body:has(#details[open]){overflow:hidden}
+#details{width:min(520px,94vw);max-height:90dvh;padding:0;border:4px solid var(--ink);border-radius:0;color:var(--ink);background:white;box-shadow:8px 8px 0 #1115;overscroll-behavior:contain}
+#details::backdrop{background:#0a180e85;backdrop-filter:blur(3px)}
+.details-body{padding:23px}
+.identity{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:20px;padding-right:22px}
+.identity img{display:block;width:100%;border:2px solid var(--ink)}
+#details h2{color:var(--green);font-size:clamp(18px,4vw,23px);line-height:1.35;margin:0 0 7px;text-wrap:balance}
+#en-title{margin:0;line-height:1.4;font-size:14px;color:#59645d;overflow-wrap:anywhere}
+#close{position:absolute;right:12px;top:12px;width:32px;height:32px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font:24px/1 Arial}
+#close:hover{background:#111;color:white}
+#details h3{font-size:15px;margin:20px 0 5px;color:var(--green)}
+#description{margin:0;line-height:1.8;font-size:15px}
+#details dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;margin:16px 0 20px;border-top:2px solid var(--ink);padding-top:14px}
+#details dt{color:#637066}
+#details dd{margin:0;font-variant-numeric:tabular-nums}
+#xpa{color:#505b53}
+#xpa strong{display:inline-block;background:var(--green);color:white;padding:2px 8px}
+#xpa a{color:var(--green);font-weight:700;text-decoration:underline}
+#store{display:block;border:3px solid var(--ink);background:var(--green);color:#fff;text-align:center;font-size:15px;font-weight:650;padding:11px}
+#store:hover{background:#095d0b}
+@media(max-width:480px){.details-body{padding:18px}.identity{grid-template-columns:76px 1fr;gap:12px}.identity img{align-self:start}#en-title{font-size:13px}#close{right:7px;top:7px}}
+</style>
 </head>
 <body>
-<a class="site-return-link" href="/notes/">← 返回杂谈</a>
-
-  <header class="header">
-    <h1>XBOX已购游戏库总记录</h1>
-    <p>RoaringDandelion</p>
-  </header>
-  
-  <div class="game-list">
-    <div class="filter-container">
-      <label for="platformFilter">平台检索：</label>
-      <select id="platformFilter" onchange="filterTable()">
-        <option value="All">全部平台</option>
-        <option value="Windows">Windows</option>
-        <option value="XPA">XPA</option>
-        <option value="Console">Console</option>
-      </select>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sphere" viewBox="0 0 100 100"><path fill="currentColor" d="M18 12Q48 -11 82 12Q69 7 50 19Q30 7 18 12M13 17Q22 14 40 30Q5 70 16 86Q-14 54 13 17M87 17Q78 14 60 30Q95 70 84 86Q114 54 87 17M20 89Q10 78 50 40Q90 78 80 89Q50 111 20 89"/></symbol></svg>
+<main id="top">
+<a class="back" href="/notes/">← 返回杂谈</a>
+<header><h1>RD的Xbox游戏展示柜</h1><p class="intro">这里记录着Roaring Dandelion在 Xbox 平台上购买的游戏。数字版游戏没有实体光盘，用此页面进行展示。至于玩了多少、通关了多少，那就是另外的问题了。</p></header>
+<section class="collection" aria-label="游戏收藏">
+<div class="toolbar"><div class="total" aria-live="polite"><span id="count-label">已收藏</span> <strong id="total"></strong> 款游戏</div>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="query" placeholder="搜索中英文游戏名或商品 ID" aria-label="搜索中英文游戏名或商品 ID"></div>
+<select id="sort" aria-label="排序方式">
+  <option value="default">默认排序</option>
+  <option value="name">名称 A → Z</option>
+  <option value="reverse">名称 Z → A</option>
+  <option value="newest">购买日期 由新到旧</option>
+  <option value="oldest">购买日期 由旧到新</option>
+</select>
+<select id="year" aria-label="购买年份"><option value="">全部年份</option></select>
+</div>
+<div id="shelf"></div><p hidden id="empty">没有找到匹配的游戏</p></section>
+<footer><a href="#top">↑ 返回顶部</a></footer>
+</main>
+<dialog id="details" aria-labelledby="cn-title">
+  <div class="details-body">
+    <form method="dialog"><button id="close" aria-label="关闭" autofocus>×</button></form>
+    <div class="identity">
+      <img id="detail-cover" alt="">
+      <div><h2 id="cn-title"></h2><p id="en-title" lang="en"></p></div>
     </div>
-	
-    <table id="gameTable">
-      <thead>
-        <tr>
-          <th onclick="sortTable('id')">编号</th>
-          <th onclick="sortTable('name')">游戏名</th>
-          <th onclick="sortTable('platform')">平台</th>
-          <th onclick="sortTable('date')">购买日期</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody">
-        </tbody>
-    </table>
+    <h3>游戏简介</h3>
+    <p id="description"></p>
+    <dl>
+      <dt>购买日期</dt><dd id="purchase-date"></dd>
+      <dt>商品 ID</dt><dd id="product-id"></dd>
+      <dt>XPA</dt><dd id="xpa"></dd>
+    </dl>
+    <a id="store" target="_blank" rel="noopener">在 Xbox 商店查看 ↗</a>
   </div>
+</dialog>
+<template id="card"><button class="game" type="button" aria-haspopup="dialog" aria-controls="details">
+<span class="case"><span class="sleeve">
+<span class="brand" aria-hidden="true"><svg><use href="#sphere"/></svg></span>
+<img class="cover" width="480" height="720" alt="" decoding="async">
+</span></span><span class="title"></span></button></template>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s：:·]/g,'');
+const names=new Intl.Collator('zh-CN-u-co-pinyin',{numeric:true,sensitivity:'base'});
+function dateKey(game){
+  const parts=/^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(game.purchaseDate);
+  return parts ? Number(parts[1])*10000+Number(parts[2])*100+Number(parts[3]) : 0;
+}
+const dates=new Map(gamesData.map(g=>[g,dateKey(g)]));
+const yearOf=g=>Math.floor(dates.get(g)/10000);
+for(const year of [...new Set(gamesData.map(yearOf))].sort((a,b)=>b-a)){
+  if(year) $('year').add(new Option(year+' 年',String(year)));
+}
+const cards=new Map();
+function showDetails(g){
+  $('detail-cover').src='./posters/'+encodeURIComponent(g.productId)+'.jpg';
+  $('cn-title').textContent=g.title;
+  $('en-title').textContent=g.englishTitle;
+  $('description').textContent=g.description;
+  $('purchase-date').textContent=g.purchaseDate||'';
+  $('product-id').textContent=g.productId;
+  const xpa=$('xpa');
+  xpa.textContent='商店未标注 Xbox Play Anywhere';
+  if(g.xpa===true){
+    const badge=document.createElement('strong');
+    badge.textContent='支持 Xbox Play Anywhere';
+    xpa.replaceChildren(badge);
+  }else if(g.xpaBaseId){
+    const base=document.createElement('a');
+    base.href='https://www.xbox.com/zh-HK/games/store/p/'+encodeURIComponent(g.xpaBaseId);
+    base.target='_blank';
+    base.rel='noopener';
+    base.textContent='游戏本体支持 Xbox Play Anywhere ↗';
+    xpa.replaceChildren(base,document.createElement('br'),'套装未标注');
+  }
+  $('store').href='https://www.xbox.com/zh-HK/games/store/p/'+encodeURIComponent(g.productId);
+  $('details').showModal();
+  $('details').scrollTop=0;
+}
+$('details').addEventListener('click',event=>{
+  if(event.target===$('details'))$('details').close();
+});
+function card(g){
+  if(cards.has(g.id))return cards.get(g.id);
+  const button=$('card').content.firstElementChild.cloneNode(true);
+  const id=encodeURIComponent(g.productId);
+  button.onclick=()=>showDetails(g);
+  button.querySelector('.title').textContent=g.title;
+  if(g.platform==='Xbox 360')button.classList.add('legacy');
 
-  <div class="floating-buttons">
-    <button class="float-btn" onclick="history.back()" data-tooltip="返回上一页">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
-    </button>
-    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" data-tooltip="返回顶部">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 19V5M5 12l7-7 7 7"/>
-      </svg>
-    </button>
-  </div>
-
-  <script src="data.js"></script>
-
-  <script>
-    const tbody = document.getElementById('tableBody');
-    let currentData = []; 
-    let currentSortKey = '';
-    let isAscending = false;
-
-    function renderTable(data, showYearGroup = false) {
-      tbody.innerHTML = ''; 
-      let currentYear = '';
-
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="padding: 30px; color: #64748b;">该平台暂无已购记录</td></tr>`;
-        return;
-      }
-
-      data.forEach(game => {
-        if (showYearGroup) {
-          const gameYear = game.date.split('/')[0];
-          if (gameYear && gameYear !== currentYear) {
-            currentYear = gameYear;
-            tbody.innerHTML += `
-              <tr class="year-divider">
-                <td colspan="4">${currentYear}年度</td>
-              </tr>
-            `;
-          }
-        }
-
-        const gameUrl = game.url ? game.url : '#';
-        const engNameAttr = game.engName ? `title="${game.engName}"` : '';
-
-        // 渲染 4 列数据
-        tbody.innerHTML += `
-          <tr>
-            <td>${game.id}</td>
-            <td>
-              <a href="${gameUrl}" target="_blank" class="custom-link game-name-link" ${engNameAttr}>
-                ${game.name}
-              </a>
-            </td>
-            <td>${game.platform}</td>
-            <td>${game.date}</td>
-          </tr>
-        `;
-      });
-
-      tbody.innerHTML += `
-        <tr class="footer-row">
-          <td colspan="4">...To Be Continued...</td>
-        </tr>
-      `;
-    }
-
-    function filterTable() {
-      const platform = document.getElementById('platformFilter').value;
-      currentSortKey = '';
-      isAscending = false;
-
-      if (platform === 'All') {
-        currentData = [...gamesData];
-      } else {
-        currentData = gamesData.filter(game => game.platform === platform);
-      }
-      renderTable(currentData, true);
-    }
-
-    function sortTable(key) {
-      if (currentSortKey === key) {
-        isAscending = !isAscending;
-      } else {
-        currentSortKey = key;
-        isAscending = true; 
-      }
-
-      currentData.sort((a, b) => {
-        let valA = a[key];
-        let valB = b[key];
-
-        if (key === 'id') {
-          let numA = parseFloat(valA) || 0; 
-          let numB = parseFloat(valB) || 0;
-          return isAscending ? numA - numB : numB - numA;
-        } 
-        else if (key === 'date') {
-          // 如果日期为空，放到最后
-          if (!valA) return isAscending ? 1 : -1;
-          if (!valB) return isAscending ? -1 : 1;
-          
-          let dateA = new Date(valA).getTime();
-          let dateB = new Date(valB).getTime();
-          return isAscending ? dateA - dateB : dateB - dateA;
-        } 
-        else {
-          return isAscending 
-            ? String(valA).localeCompare(String(valB), 'zh') 
-            : String(valB).localeCompare(String(valA), 'zh');
-        }
-      });
-
-      renderTable(currentData, false); 
-    }
-
-    window.onload = function() {
-      // 检查是否成功加载了 gamesData
-      if (typeof gamesData !== 'undefined') {
-        currentData = [...gamesData];
-        renderTable(currentData, true);
-      } else {
-        tbody.innerHTML = `<tr><td colspan="4" style="padding: 30px; color: red;">未读取到数据，请先运行 Python 脚本生成 data.js</td></tr>`;
-      }
-    };
-  </script>
+  button.setAttribute('aria-label',g.title+' · 查看详情');
+  const img=button.querySelector('img');
+  img.loading=g.id<=10?'eager':'lazy';
+  img.src='./posters/'+id+'.jpg';
+  cards.set(g.id,button);
+  return button;
+}
+function render(){
+  const term=normalize($('query').value);
+  const year=Number($('year').value);
+  const sort=$('sort').value;
+  const list=gamesData.filter(g=>(!year||yearOf(g)===year) &&
+    [g.title,g.englishTitle,g.alias,g.productId,g.platform].some(v=>v&&normalize(v).includes(term)));
+  if(sort==='name'||sort==='reverse'){
+    list.sort((a,b)=>names.compare(a.title,b.title)*(sort==='name'?1:-1));
+  }else if(sort==='newest'||sort==='oldest'){
+    list.sort((a,b)=>{
+      const x=dates.get(a),y=dates.get(b);
+      if(!x||!y) return y-x;
+      return (x-y)*(sort==='oldest'?1:-1);
+    });
+  }
+  $('count-label').textContent=term||year?'已匹配':'已收藏';
+  $('total').textContent=list.length;
+  $('shelf').replaceChildren(...list.map(card));
+  $('empty').hidden=!!list.length;
+}
+$('query').oninput=render;
+$('sort').onchange=render;
+$('year').onchange=render;
+render();
+</script>
 </body>
 </html>
