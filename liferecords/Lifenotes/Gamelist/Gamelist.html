@@ -152,8 +152,9 @@ for(const year of [...new Set(gamesData.map(yearOf))].sort((a,b)=>b-a)){
   if(year) $('year').add(new Option(year+' 年',String(year)));
 }
 const cards=new Map();
+const posterUrl=g=>'./posters/'+encodeURIComponent(g.productId)+'.jpg';
 function showDetails(g){
-  $('detail-cover').src='./posters/'+encodeURIComponent(g.productId)+'.jpg';
+  $('detail-cover').src=posterUrl(g);
   $('cn-title').textContent=g.title;
   $('en-title').textContent=g.englishTitle;
   $('description').textContent=g.description;
@@ -183,7 +184,6 @@ $('details').addEventListener('click',event=>{
 function card(g){
   if(cards.has(g.id))return cards.get(g.id);
   const button=$('card').content.firstElementChild.cloneNode(true);
-  const id=encodeURIComponent(g.productId);
   button.onclick=()=>showDetails(g);
   button.querySelector('.title').textContent=g.title;
   if(g.platform==='Xbox 360')button.classList.add('legacy');
@@ -191,7 +191,7 @@ function card(g){
   button.setAttribute('aria-label',g.title+' · 查看详情');
   const img=button.querySelector('img');
   img.loading=g.id<=10?'eager':'lazy';
-  img.src='./posters/'+id+'.jpg';
+  img.src=posterUrl(g);
   cards.set(g.id,button);
   return button;
 }
