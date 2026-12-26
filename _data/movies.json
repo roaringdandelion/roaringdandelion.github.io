@@ -122,5 +122,16 @@
     "poster": "/assets/images/movies/a-perfect-world.png",
     "durationSource": "https://catalog.afi.com/Film/67724-A-PERFECTWORLD",
     "color": "#8a6744"
+  },
+  {
+    "title": "战场上的圣诞快乐",
+    "english": "Merry Christmas, Mr. Lawrence",
+    "director": "[日]大岛渚",
+    "date": "2026-12-25",
+    "minutes": 123,
+    "url": "https://movie.douban.com/subject/1303535/",
+    "poster": "/assets/images/movies/merry-christmas-mr-lawrence.png",
+    "durationSource": "https://www.criterion.com/films/27512",
+    "color": "#82402f"
   }
 ]
