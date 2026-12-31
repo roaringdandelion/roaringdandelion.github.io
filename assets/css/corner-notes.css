@@ -1,0 +1,38 @@
+.mosaic i:nth-child(2){background:#000}
+
+.life-cards .life-label{display:block;margin-top:5px;font-size:13px;letter-spacing:0;font-weight:650}
+.hero .rail,.life-mosaic i:first-child{background:var(--red)}
+.life-mosaic i:last-child{background:var(--yellow)}
+nav a[aria-current]{text-decoration-color:var(--red)}
+.life-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-art{aspect-ratio:2.35;container-type:inline-size}
+.game-art .tiles{width:27%;transform:rotate(-7deg)}
+.game-art .tiles i{font-size:5cqw}
+@media(max-width:760px){.life-cards{grid-template-columns:1fr}
+}
+.game-art svg{transform:rotate(-7deg)}
+.hero .rail{background:var(--yellow)}
+.life-mosaic i:first-child{background:var(--red)}
+.life-mosaic i:last-child{background:var(--blue)}
+nav a[aria-current]{text-decoration-color:var(--yellow)}
+.tools-fill{display:grid;grid-template-columns:1fr 1.5fr;grid-template-rows:1.8fr 1fr;gap:var(--line)}
+.tools-fill i:first-child{background:var(--paper);grid-column:1/-1}
+.tools-fill i:nth-child(2){background:var(--red)}
+.tools-fill i:last-child{background:var(--yellow)}
+@media(max-width:760px){.tools-fill{display:none}
+}
+.hero .rail{background:#513879}
+.browse .rail{background:var(--ink)}
+.life-mosaic i:first-child{background:var(--red)}
+.life-mosaic i:last-child{background:var(--yellow)}
+nav a[aria-current]{text-decoration-color:#513879}
+.note-card{padding:24px}
+.note-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.note-meta time{color:#513879;font-weight:800}
+.note-card h3{font-size:clamp(20px,2.3vw,29px);gap:10px;margin:16px 0 8px}
+.note-card p{color:#414141}
+.life-cards .note-card{color:#fff}
+.life-cards .note-card:nth-child(3n+1){background:#cf1018}
+.life-cards .note-card:nth-child(3n+2){background:var(--yellow);color:var(--ink)}
+.life-cards .note-card:nth-child(3n){background:var(--blue)}
+.life-cards .note-card p,.life-cards .note-card time{color:inherit}

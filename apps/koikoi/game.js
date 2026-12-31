@@ -10,7 +10,7 @@ function card(c,clickable=false){
   const b=document.createElement('button');
   b.type='button';
   b.className='card '+c.kind+(season===c.month?' season':'');
-  b.innerHTML='<img src="./cards/'+c.id+'.webp" alt="" draggable="false"><span class="month">'+(c.month+1)+'月<span> · '+names[c.month]+'</span></span>';
+  b.innerHTML='<img decoding="async" src="'+cardPath(c.id)+'" alt="" draggable="false"><span class="month">'+(c.month+1)+'月<span> · '+names[c.month]+'</span></span>';
   b.title=(c.month+1)+'月'+names[c.month]+'，'+labels[c.kind];
   b.setAttribute('aria-label',b.title);
   b.disabled=!clickable;
@@ -165,7 +165,7 @@ $('again').onclick=()=>{$('result').close();start()};
 function thumbnail(id){
   const [m,n]=id.split('-').map(Number);
   const alt=(m+1)+'月'+names[m]+'，'+labels[types[m][n]];
-  return '<img src="./cards/'+id+'.webp" alt="'+alt+'" draggable="false">';
+  return '<img loading="lazy" decoding="async" src="'+cardPath(id)+'" alt="'+alt+'" draggable="false">';
 }
 $('catalog').onclick=()=>{
   $('months').innerHTML=types.map((list,m)=>{
@@ -210,3 +210,5 @@ $('guide').onclick=()=>{
 $('restart').onclick=start;start();
 })();
 
+
+function cardPath(id){return './cards/'+id+'.webp'}

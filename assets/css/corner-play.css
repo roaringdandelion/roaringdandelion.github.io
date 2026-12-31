@@ -1,0 +1,52 @@
+.game-art[style="--c:#ffdb00"] .tiles i:last-child{background:var(--paper)}
+.mine-flag{color:var(--red);line-height:1}
+
+.life-cards .life-label{display:block;margin-top:5px;font-size:13px;letter-spacing:0;font-weight:650}
+.hero .rail{background:var(--red)}
+.life-mosaic i:first-child{background:var(--blue)}
+.life-mosaic i:last-child{background:var(--yellow)}
+nav a[aria-current]{text-decoration-color:var(--red)}
+.life-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-art{aspect-ratio:2.35;container-type:inline-size}
+.game-art .tiles{width:27%;transform:rotate(-7deg)}
+.game-art .tiles i{font-size:5cqw}
+@media(max-width:760px){.life-cards{grid-template-columns:1fr}
+}
+.game-art svg{transform:rotate(-7deg)}
+.browse .rail,.mosaic i:nth-child(2){background:#000}
+
+.life-cards .card:nth-child(1){background:var(--yellow);color:var(--ink)}
+.life-cards .card:nth-child(2){background:var(--blue);color:#fff}
+.life-cards .card .art{background:transparent}
+.game-art .tiles i{color:var(--ink)}
+.life-cards .card:nth-child(3){background:var(--red);color:#fff}
+.card:nth-child(3) .cube-art::before,.card:nth-child(3) .cube-art::after{display:none}
+.cube-art{display:grid;place-items:center;perspective:500px}
+.cube-art .cube-logo{display:grid;grid-template-columns:repeat(2,1fr);width:31%;aspect-ratio:1;transform:rotateX(20deg) rotateY(-28deg);box-shadow:10px 8px 0 #111}
+.cube-art .cube-logo i{display:grid;place-items:center;border:2px solid #111;background:var(--paper);color:#111;font-style:normal;font-weight:900;font-size:clamp(14px,2vw,28px)}
+@media(min-width:761px){.life-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.card:nth-child(4){background:#111;color:#fff}
+.card:nth-child(4) .flip-art::before,.card:nth-child(4) .flip-art::after{display:none}
+.flip-art{display:grid;place-items:center;background:#f8f7f1}
+.flip-art svg{width:38%;height:auto;transform:rotate(-7deg)}
+@media(min-width:1100px){.life-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1099px){.life-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+.life-cards .koikoi{background:#513975;color:#fff}
+
+.koi-art img{position:absolute;width:19%;border:2px solid #111;transform:translateX(-32%) rotate(-14deg)}
+
+.koi-art img+img{transform:translateX(32%) rotate(8deg)}
+
+@media(min-width:1100px){.life-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.life-cards h3{font-size:clamp(18px,1.65vw,26px)}
+}
+
+@media(min-width:481px) and (max-width:1099px){.life-cards .koikoi:last-child{grid-column:1/-1}
+.koikoi .koi-art{width:50%;margin:auto}
+}

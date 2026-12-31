@@ -8,4 +8,13 @@ let target;try{const clean=decodeURIComponent(url.split(/[?#]/)[0].replaceAll('&
 count++;if(!fs.existsSync(target))errors.push(path.relative(root,p)+' → '+url);
 else if(fs.statSync(target).isDirectory()&&!fs.existsSync(path.join(target,'index.html')))errors.push(path.relative(root,p)+' → missing index '+url);
 }}}}
-walk(root);if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log(count+' local links/assets checked.');
+walk(root);
+for (const file of fs.readdirSync('_projects')) {
+  const text = fs.readFileSync('_projects/'+file,'utf8');
+  const link = JSON.parse(text.match(/^link: (.+)$/m)[1]);
+  const kind = text.match(/^kind: "?(\w+)/m)[1];
+  const catalog = {note:'notes',game:'play',tool:'tools'}[kind];
+  const html = fs.readFileSync(path.join(root,catalog,'index.html'),'utf8');
+  if (!html.includes('href="'+link+'"')) errors.push('Missing '+catalog+' entry: '+link);
+}
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log(count+' local links/assets checked.');

@@ -1,4 +1,8 @@
 ---
+order: 10
+card_title: "Minesweeper"
+card_label: "扫雷"
+art: "minesweeper"
 title: "扫雷 · Minesweeper Mini"
 kind: game
 category: "益智游戏"
