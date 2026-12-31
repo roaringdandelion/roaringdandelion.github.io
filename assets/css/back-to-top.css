@@ -1,0 +1,30 @@
+body > button.rd-to-top {
+  position: fixed;
+  z-index: 1000;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid var(--rule, #111);
+  border-radius: 0;
+  background: #0045c8;
+  color: white;
+  cursor: pointer;
+}
+body > button.rd-to-top[hidden] {display: none}
+body > button.rd-to-top:hover {background: #153987}
+body > button.rd-to-top:focus-visible {outline: 3px solid #ffdb00; outline-offset: 2px}
+@media (max-width: 768px) {
+  body > button.rd-to-top {
+    width: 42px;
+    height: 42px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .rd-to-top svg {width: 20px; height: 20px}
+}

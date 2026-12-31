@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-view="koi" lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KoiKoi 花牌</title>
@@ -76,7 +76,7 @@ body:has(:is(#rules,#roles,#album)[open]){overflow:hidden}
 body:has(#result[open]){overflow:hidden}
 @media(max-width:540px){.tools{gap:4px}.toolbar .tools button{padding:6px 3px;flex:auto}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)"></head>
 <body><main class="shell"><a class="arcade-link" href="/play/">← 返回小游戏</a><header class="hero"><div class="hero-main"><small>MINI ARCADE / 05</small><h1>KoiKoi 花牌</h1><p>按月份配对，收集花牌，凑齐牌型得分。你与电脑轮流出牌。</p></div><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header><div class="toolbar"><span id="turn">准备开局</span><span id="season">旬待定</span><div class="tools"><button id="catalog" type="button" aria-haspopup="dialog" aria-controls="album">卡牌</button><button id="help" type="button" aria-haspopup="dialog" aria-controls="rules">玩法说明</button><button id="guide" type="button" aria-haspopup="dialog" aria-controls="roles">牌型</button><button id="restart" type="button">重新开局</button></div></div><div class="status" role="status" aria-live="polite" id="message"></div><section class="panel field-panel"><h2>场上的牌 <small id="deck-count"></small></h2><div class="cards" id="field"></div></section><div class="players"><section class="panel player-panel"><h2>你</h2><h3>手牌</h3><div class="cards hand" id="hand"></div><h3>已收集</h3><div class="cards collected" id="player-collected"></div><p class="yaku-status" id="player-capture">尚未成役</p></section><section class="panel player-panel"><h2>电脑</h2><h3>手牌</h3><div class="cards hand" id="computer-hand"></div><h3>已收集</h3><div class="cards collected" id="computer-collected"></div><p class="yaku-status" id="computer-capture">尚未成役</p></section></div><details class="history"><summary>出牌记录 <span id="log-count">0 回合</span></summary><p id="opening"></p><ol id="log"></ol></details></main><dialog id="order" aria-labelledby="order-heading">
 <h2 id="order-heading">抽牌定先手</h2>
 <p id="order-text" aria-live="polite"></p>

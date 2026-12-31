@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html data-view="asimov" lang="zh">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>阿西莫夫银河帝国15部曲 - 创作时间线</title>
+  <title>阿西莫夫银河帝国15部曲 - 创作时间线</title><link rel="stylesheet" href="/assets/css/back-to-top.css"><script defer src="/assets/js/back-to-top.js"></script>
   <style>
     /* 1. 全局盒子模型重置 */
     *, *::before, *::after {
@@ -119,59 +119,6 @@
       border-left: 4px solid #cbd5e1;
     }
 
-    /* 悬浮功能按钮样式 - 蓝色主题匹配 */
-    .floating-buttons {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 1000;
-    }
-
-    .float-btn {
-      width: 48px;
-      height: 48px;
-      background-color: #3b82f6; 
-      color: white;
-      border: none;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      opacity: 0.85;
-      position: relative;
-    }
-
-    .float-btn:hover {
-      background-color: #1e40af; 
-      transform: translateY(-3px);
-      opacity: 1;
-      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
-    }
-
-    .float-btn::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      right: 60px;
-      background-color: rgba(0,0,0,0.7);
-      color: white;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .float-btn:hover::after {
-      opacity: 1;
-    }
-
     @media (max-width: 768px) {
       body {
         padding: 1rem; 
@@ -184,24 +131,10 @@
         font-size: 0.95rem; 
       }
       
-      .floating-buttons {
-        bottom: 20px;
-        right: 20px;
-      }
-      .float-btn {
-        width: 42px;
-        height: 42px;
-      }
-      .float-btn svg {
-        width: 20px;
-        height: 20px;
-      }
-      .float-btn::after {
-        display: none; 
-      }
+
     }
-  body{max-width:1120px;padding:clamp(12px,4vw,42px);background:linear-gradient(#fcfbf7ad,#fcfbf7ad),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20242%20350%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23b7c1cd%22%20d%3D%22M0%200h242v350H0z%22%2F%3E%3Cpath%20fill%3D%22%23a8b2bb%22%20d%3D%22M106%2034h136v180H106z%22%2F%3E%3Cpath%20fill%3D%22%23b5543b%22%20d%3D%22M106%200h136v30H106z%22%2F%3E%3Cpath%20fill%3D%22%23425977%22%20d%3D%22M14%2071h92v181H14z%22%2F%3E%3Cpath%20fill%3D%22%23aeb9c5%22%20d%3D%22M14%20254h92v66H14z%22%2F%3E%3Cpath%20fill%3D%22%23202021%22%20d%3D%22M105%20307h95v43h-95z%22%2F%3E%3Cpath%20fill%3D%22%23d4c36e%22%20d%3D%22M200%20310h42v40h-42z%22%2F%3E%3Cpath%20stroke%3D%22%2318191a%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20d%3D%22M105%200v350M0%2048h105M0%2070h105M13%2070v250M13%20216h222M13%20252h92M0%20320h105M105%2032h137M105%20307h133%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;background-attachment:fixed}.header,.milestone-box,.table-container{background:#fff;border:4px solid #111;border-radius:0;box-shadow:none}.header{padding:clamp(14px,4vw,36px);border-top:9px solid #004de5;color:#111}.header h1{font-size:clamp(24px,4.5vw,44px);line-height:1.25;margin:0}.header p{margin-bottom:0;color:#1e40af}.milestone-box{border-left:8px solid #004de5;color:#111}.controls select{border:2px solid #111;border-radius:0}.controls label,.site-return-link{background:#fff;border:2px solid #111;padding:6px 10px}.site-return-link{display:inline-block;color:#1e40af;margin-bottom:14px}.table-container{max-height:none;overflow:visible}table{table-layout:fixed}table{min-width:0}th,td{padding:clamp(6px,1.5vw,15px);overflow-wrap:anywhere}th{white-space:normal;background:#0045c8;color:#fff;border-bottom:3px solid #111;box-shadow:none}th:hover{background:#003aa8}.badge{display:inline-block;border-radius:0;padding:2px 6px}.float-btn{border:2px solid #111;border-radius:0;background:#0045c8;box-shadow:none;opacity:1}@media(max-width:560px){th,td{font-size:12px}.controls{flex-wrap:wrap}}.publication-panel{margin-top:2rem;background:#fff;border:4px solid #111}.publication-panel h2{margin:0;padding:clamp(14px,3vw,26px);font-size:clamp(24px,3.5vw,38px);line-height:1.2;color:#1e40af}.publication-panel .controls{padding:0 clamp(14px,3vw,26px);margin-bottom:16px}.publication-panel .table-container{border:0;border-top:3px solid #111}.publication-panel th,.publication-panel th:hover{background:#111;color:#fff}.publication-panel tbody td{border-bottom:3px solid #111}.publication-panel tbody tr:last-child td{border-bottom:0}.publication-panel tr.series-Foundation{background:#0045c8;color:#fff}.publication-panel tr.series-Empire{background:#ffdb00;color:#111}.publication-panel tr.series-Robot{background:#cf1018;color:#fff}.publication-panel .eng-title,.publication-panel .badge{color:inherit}.publication-panel .badge{background:transparent;padding:0}.publication-panel .death-row td{background:#000;color:#fff;border-left:0}.creation-panel .milestone-box{border:0;border-top:4px solid #111;margin:0;padding:clamp(14px,3vw,26px)}.creation-panel .milestone-box>p:first-child{margin-top:0}.series-panel .milestone-box{border:0;border-top:4px solid #111;margin:0}.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.series-grid article{border:3px solid #111;padding:12px;background:#fff;color:#111}.series-grid h3{margin:0 0 8px}.series-grid p{margin:0}.series-grid article:nth-child(1){border-top:8px solid #0045c8}.series-grid article:nth-child(2){border-top:8px solid #ffdb00}.series-grid article:nth-child(3){border-top:8px solid #cf1018}.series-sources{font-size:.85em;margin-bottom:0}.series-sources a{color:#1e40af}.creation-caption{padding:0 clamp(14px,3vw,26px);margin:0 0 16px;color:#444}.creation-panel th{position:static;cursor:default}@media(max-width:680px){.series-grid{grid-template-columns:1fr}}.series-panel .series-grid article{border:0}.series-panel .series-grid article:nth-child(1){background:#0045c8;color:#fff}.series-panel .series-grid article:nth-child(2){background:#ffdb00;color:#111}.series-panel .series-grid article:nth-child(3){background:#cf1018;color:#fff}.series-panel .milestone-box{padding:0}.series-panel .milestone-box>p{margin:0;padding:clamp(14px,3vw,26px)}.series-panel .series-grid{gap:0}.publication-panel table{border-collapse:separate;border-spacing:0}.publication-panel table th,.publication-panel table tbody tr td{border-bottom:0}.publication-panel table tbody tr td{border-top:3px solid #111}.publication-panel table tbody tr td:first-child{border-left:0}</style>
-</head>
+  body{max-width:1120px;padding:clamp(12px,4vw,42px);background:linear-gradient(#fcfbf7ad,#fcfbf7ad),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20242%20350%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23b7c1cd%22%20d%3D%22M0%200h242v350H0z%22%2F%3E%3Cpath%20fill%3D%22%23a8b2bb%22%20d%3D%22M106%2034h136v180H106z%22%2F%3E%3Cpath%20fill%3D%22%23b5543b%22%20d%3D%22M106%200h136v30H106z%22%2F%3E%3Cpath%20fill%3D%22%23425977%22%20d%3D%22M14%2071h92v181H14z%22%2F%3E%3Cpath%20fill%3D%22%23aeb9c5%22%20d%3D%22M14%20254h92v66H14z%22%2F%3E%3Cpath%20fill%3D%22%23202021%22%20d%3D%22M105%20307h95v43h-95z%22%2F%3E%3Cpath%20fill%3D%22%23d4c36e%22%20d%3D%22M200%20310h42v40h-42z%22%2F%3E%3Cpath%20stroke%3D%22%2318191a%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20d%3D%22M105%200v350M0%2048h105M0%2070h105M13%2070v250M13%20216h222M13%20252h92M0%20320h105M105%2032h137M105%20307h133%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;background-attachment:fixed}.header,.milestone-box,.table-container{background:#fff;border:4px solid #111;border-radius:0;box-shadow:none}.header{padding:clamp(14px,4vw,36px);border-top:9px solid #004de5;color:#111}.header h1{font-size:clamp(24px,4.5vw,44px);line-height:1.25;margin:0}.header p{margin-bottom:0;color:#1e40af}.milestone-box{border-left:8px solid #004de5;color:#111}.controls select{border:2px solid #111;border-radius:0}.controls label,.site-return-link{background:#fff;border:2px solid #111;padding:6px 10px}.site-return-link{display:inline-block;color:#1e40af;margin-bottom:14px}.table-container{max-height:none;overflow:visible}table{table-layout:fixed}table{min-width:0}th,td{padding:clamp(6px,1.5vw,15px);overflow-wrap:anywhere}th{white-space:normal;background:#0045c8;color:#fff;border-bottom:3px solid #111;box-shadow:none}th:hover{background:#003aa8}.badge{display:inline-block;border-radius:0;padding:2px 6px}@media(max-width:560px){th,td{font-size:12px}.controls{flex-wrap:wrap}}.publication-panel{margin-top:2rem;background:#fff;border:4px solid #111}.publication-panel h2{margin:0;padding:clamp(14px,3vw,26px);font-size:clamp(24px,3.5vw,38px);line-height:1.2;color:#1e40af}.publication-panel .controls{padding:0 clamp(14px,3vw,26px);margin-bottom:16px}.publication-panel .table-container{border:0;border-top:3px solid #111}.publication-panel th,.publication-panel th:hover{background:#111;color:#fff}.publication-panel tbody td{border-bottom:3px solid #111}.publication-panel tbody tr:last-child td{border-bottom:0}.publication-panel tr.series-Foundation{background:#0045c8;color:#fff}.publication-panel tr.series-Empire{background:#ffdb00;color:#111}.publication-panel tr.series-Robot{background:#cf1018;color:#fff}.publication-panel .eng-title,.publication-panel .badge{color:inherit}.publication-panel .badge{background:transparent;padding:0}.publication-panel .death-row td{background:#000;color:#fff;border-left:0}.creation-panel .milestone-box{border:0;border-top:4px solid #111;margin:0;padding:clamp(14px,3vw,26px)}.creation-panel .milestone-box>p:first-child{margin-top:0}.series-panel .milestone-box{border:0;border-top:4px solid #111;margin:0}.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.series-grid article{border:3px solid #111;padding:12px;background:#fff;color:#111}.series-grid h3{margin:0 0 8px}.series-grid p{margin:0}.series-grid article:nth-child(1){border-top:8px solid #0045c8}.series-grid article:nth-child(2){border-top:8px solid #ffdb00}.series-grid article:nth-child(3){border-top:8px solid #cf1018}.series-sources{font-size:.85em;margin-bottom:0}.series-sources a{color:#1e40af}.creation-caption{padding:0 clamp(14px,3vw,26px);margin:0 0 16px;color:#444}.creation-panel th{position:static;cursor:default}@media(max-width:680px){.series-grid{grid-template-columns:1fr}}.series-panel .series-grid article{border:0}.series-panel .series-grid article:nth-child(1){background:#0045c8;color:#fff}.series-panel .series-grid article:nth-child(2){background:#ffdb00;color:#111}.series-panel .series-grid article:nth-child(3){background:#cf1018;color:#fff}.series-panel .milestone-box{padding:0}.series-panel .milestone-box>p{margin:0;padding:clamp(14px,3vw,26px)}.series-panel .series-grid{gap:0}.publication-panel table{border-collapse:separate;border-spacing:0}.publication-panel table th,.publication-panel table tbody tr td{border-bottom:0}.publication-panel table tbody tr td{border-top:3px solid #111}.publication-panel table tbody tr td:first-child{border-left:0}</style>
+<link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)"></head>
 <body>
 <a class="site-return-link" href="/notes/">← 返回杂谈</a>
 
@@ -238,18 +171,7 @@
     </table>
   </div></section>
 
-  <div class="floating-buttons">
-    <button class="float-btn" onclick="history.back()" data-tooltip="返回上一页">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
-    </button>
-    <button class="float-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" data-tooltip="返回顶部">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 19V5M5 12l7-7 7 7"/>
-      </svg>
-    </button>
-  </div>
+
 
   <script>
     const asimovBooks = [

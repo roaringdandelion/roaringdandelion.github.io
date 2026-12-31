@@ -1,0 +1,181 @@
+/* Loaded only for browsers requesting dark colors. Keep artwork and media in their original colors. */
+:root[data-view] {
+  color-scheme: dark;
+  --night: #111316;
+  --surface: #1b1e22;
+  --raised: #282d33;
+  --fg: #f5f5f3;
+  --soft: #c6cbd3;
+  --rule: #fff;
+  --sky: #98beff;
+  --lime: #8be485;
+}
+[data-view] body { color: var(--fg); background-color: var(--night) }
+:focus-visible { outline-color: var(--sky) }
+
+/* The five main pages use grid gaps as dividers. */
+:is([data-view=home],[data-view=records],[data-view=notes],[data-view=play],[data-view=tools]) {
+  --paper: var(--surface);
+  --ink: var(--rule);
+}
+main :is(.browse,.browse .cards,.lower), main .mosaic { background-color: var(--rule) }
+html[data-view] body > footer { background-color: var(--surface); color: var(--fg) }
+[data-view=home] body > footer { background: #000 }
+[data-view=home] .panel:last-child,
+[data-view=home] .browse .card:nth-child(3),
+[data-view=records] .life-cards .card:nth-child(2),
+[data-view=tools] .life-cards .card,
+[data-view=play] .life-cards .card:first-child,
+[data-view=notes] .life-cards .note-card:nth-child(3n+2) { color: #111 }
+[data-view=notes] .browse .rail { background:#000 }
+[data-view=home] .panel:first-child :is(.item,.entry,.note-entry) { border-color:#ffffff60 }
+[data-view] nav a:last-child:hover { text-decoration-color:#c3a8ff }
+[data-view] .card .art { --ink:#111; --paper:#fcfbf7 }
+
+/* Dampen the background paintings independently of the translucent panels. */
+:is([data-view=books],[data-view=movies],[data-view=games],[data-view=shelf],[data-view=xbox],[data-view=asimov],[data-view=shimada]) body {
+  background-color:#535861;
+  background-blend-mode:multiply;
+}
+[data-view] :is(.book-back,.back-link,a.back,.site-return-link,.arcade-link,.site-back),
+[data-view=shelf] footer a {
+  background:var(--surface); color:var(--fg); border-color:var(--rule)
+}
+html[data-view] :is(input:not([type=checkbox]),select,textarea) {
+  background-color:var(--raised); color:var(--fg); border-color:var(--rule)
+}
+input::placeholder,textarea::placeholder {color:var(--soft);opacity:1}
+[data-view] :is(.record-card,.record-card:hover,.filter-panel,.duration-summary,.empty-results),
+[data-view=games] :is(.panel h2,.filters,[data-no-results],.panel tbody tr),
+[data-view] :is(.movie-hero h1,.book-hero-title), [data-view=games] .hero .intro {
+  background:rgba(23,26,31,.89);color:var(--fg);border-color:var(--rule)
+}
+[data-view] :is(.book-hero,.movie-hero,.book-cover-wrapper,.duration-summary .movie-stats),
+[data-view=games] :is(.hero,.panel,td,th),
+[data-view] :is(.book-hero,.movie-hero)::before,[data-view=games] .hero::before {border-color:var(--rule)}
+[data-view=books] .book-hero-title h1 { color:var(--fg) }
+[data-view] .record-card .text-accent {
+  color:var(--fg);
+  color:color-mix(in srgb,var(--theme-color) 43%,white)
+}
+[data-view=movies] :is(.movie-original,.movie-runtime,.duration-note,.duration-text,.reset-filters,.filter-status,.movie-filters label,.filter-panel summary,.duration-summary h2),
+[data-view=games] td small {color:var(--soft)}
+[data-view=movies] .duration-summary .movie-stats {background:var(--rule)}
+[data-view=games] .panel tbody tr:nth-child(even) { background:rgba(40,44,51,.91) }
+[data-view=games] .panel th {background:#050608}
+[data-view=games] .hero-art,.movie-hero .movie-hero-art,.book-hero .book-hero-art {
+  border-color:white; background:linear-gradient(var(--upper,#0045c8) 65%,white 65% 69%,var(--lower,#ffdb00) 69%)
+}
+.movie-hero-art {--lower:#cf1018}
+.book-hero-art {--upper:#cf1018;--lower:#0045c8}
+
+/* Essays, archives and the Xbox shelf */
+[data-view=shelf] {--ink:var(--rule)}
+[data-view=shelf] :is(header,.collection,.game,#details,#close),
+[data-view=xbox] :is(header,.set-section,table,footer),
+[data-view=shimada] :is(.archive-hero,.book-card,.edition-col),
+[data-view=asimov] :is(.header,.publication-panel,.table-container,.milestone-box,.controls label) {
+  background:var(--surface); color:var(--fg); border-color:var(--rule)
+}
+[data-view=shelf] :is(h1,#details h2,#details h3,.back,footer a),
+[data-view=xbox] :is(h1,th,.series-col,tbody td:nth-child(n)::before,.site-return-link) {color:var(--lime)}
+[data-view=shelf] :is(.intro,#details dt,#en-title),
+[data-view=xbox] :is(.subtitle,.id-col,.desc-col,.badge-off) {color:var(--soft)}
+[data-view=shelf] :is(.game:hover,.game:focus-visible),[data-view=xbox] tr:hover { background:#203c2a;color:var(--lime) }
+[data-view=shelf] .search svg{stroke:var(--lime)}
+[data-view=shelf] :is(.back:hover,footer a:hover,#close:hover){background:#107c10;color:white}
+[data-view=xbox] th {background:#183622}
+[data-view=xbox] .name-col {color:var(--fg)}
+[data-view=xbox] :is(.set-title,th,td,tbody tr),
+[data-view=asimov] :is(.publication-panel .table-container,.publication-panel table tbody tr td,th,.series-grid article,.milestone-box),
+[data-view=shimada] :is(.book-card:hover,.card-header,.archive-colors,.edition-col) {border-color:var(--rule)}
+[data-view=asimov] :is(.header p,.publication-panel h2,.controls label,.site-return-link) {color:var(--sky)}
+[data-view=asimov] .creation-caption {color:var(--soft)}
+[data-view=shimada] { --text-main:var(--fg); --text-muted:var(--soft); --card-bg:var(--surface); --border-color:white }
+[data-view=shimada] :is(.archive-heading h1,.book-title) {color:var(--fg)}
+[data-view=shimada] :is(.edition-date,.archive-heading small,.story-list) {color:var(--soft)}
+[data-view=shimada] :is(.archive-heading p,.edition-label) {color:#d1bbff;border-color:#a987d7}
+[data-view=shimada] .edition-col:first-child {background:#2d253e}
+[data-view=shimada] .archive-colors {background:linear-gradient(#513879 55%,white 55% 60%,#ffdb00 60%)}
+
+/* Game shells share the same glass over the painted background. */
+:is([data-view=mines],[data-view=flip],[data-view=puzzle],[data-view=koi],[data-view=cube]) body::before {background:#090c12b8}
+[data-view] dialog, [data-view] .result-dialog, [data-view=puzzle] #board-picker,
+[data-view=board] :is(.modal,.log-side,.log-header,#win-dialog),
+[data-view=koi] :is(.status,.panel,.history,.hero-main),
+[data-view=flip] :is(.hero-copy,.game,.score:not(.white)),
+[data-view=mines] :is(.game-panel,.brand-block),
+[data-view=puzzle] :is(section,.title),[data-view=cube] :is(.heading,.panel,.layer-switch) {
+  color:var(--fg); background:var(--surface);border-color:var(--rule)
+}
+:is([data-view=mines],[data-view=flip],[data-view=puzzle],[data-view=koi],[data-view=cube],[data-view=board])
+:is(.toolbar,.topbar,.hero,.hero-art,button,.stats,.stats-container,.note,.turn,.player-panel h3,.layer-switch,.scene-label,.scene-wrap,.scene-title,.board-switch,header,footer,.stripe,.modes,.scores,.power-icon,.dashboard,dialog header,.history li) {
+  border-color:var(--rule)
+}
+[data-view=flip] :is(.hero,.hero-art,.dashboard,.scores,.modes,.board),
+[data-view=koi] .hero,[data-view=cube] header,[data-view=puzzle] header,
+[data-view=mines] :is(.topbar,.status-row,.board-wrap,.board),
+[data-view=board] .puzzle-board {background-color:white;border-color:white}
+[data-view] :is(.hero-copy .eyebrow,.hero small,.heading small,.title small,.brand-block .eyebrow,.note strong,.yaku-status,.capture b),
+[data-view=koi] #rules li::marker {color:var(--sky)}
+[data-view] :is(.hero p:last-child,.hint,.power-copy small,.field-panel small,.result-dialog p,.result-stats small,.help-dialog ol),
+[data-view=board] #solve-log {color:var(--soft)}
+[data-view=flip] :is(.score.white,.help-button,dialog .body button,.modes button:hover),
+[data-view=koi] :is(.history summary,#order h2,#roles tbody tr:first-child,#rules header,#roles header,#album header,.koi-actions button:first-child),
+[data-view=board] #win-dialog button {color:#111}
+[data-view=flip] .hero-art i:nth-child(3) {background:var(--raised)}
+[data-view=flip] .dashboard .actions button.secondary:not(:hover),
+[data-view=flip] .modes button:not(:hover):not([aria-pressed=true]),
+[data-view=puzzle] .board-options button:not([aria-pressed=true]),
+[data-view=cube] button:not(.active,.voxel,.actions button,dialog button),
+[data-view=mines] :is(.power-card,.result-stats span) {background:var(--raised);color:var(--fg);border-color:white}
+[data-view=flip] .square:not(.preview-flip) {background:#444a54}
+[data-view=flip] .square:is(:nth-child(16n+2),:nth-child(16n+4),:nth-child(16n+6),:nth-child(16n+8),:nth-child(16n+9),:nth-child(16n+11),:nth-child(16n+13),:nth-child(16n+15)):not(.preview-flip) {background:#30353e}
+[data-view=flip] .square.legal::after {background:#76b9ff}
+[data-view=flip] .disc:not(.white-disc) {border-color:#aaa}
+[data-view=koi] :is(#roles,#album) :is(td,th),[data-view=koi] #roles p {border-color:white}
+[data-view=koi] :is(#catalog,#help,#guide){color:#111}
+[data-view=koi] :is(#roles,#rules,#album) header {color:#111}
+[data-view=mines] {--tile:#626976;--tile-hover:#ffd728;--open:#171a1f;--muted:var(--soft);--mint:#8de9a1}
+[data-view=mines] :is(.controls,.message,.help-dialog li) {color:var(--fg)}
+[data-view=mines] .cell.revealed[data-number] {color:#93c6ff}
+[data-view=mines] .cell.revealed[data-number="2"] {color:#93ecac}
+[data-view=mines] .cell.revealed[data-number="3"] {color:#ff9b98}
+[data-view=mines] .cell.scanned[data-number] {color:#16284a}
+[data-view=mines] .result-stats strong {color:var(--sky)}
+[data-view=board] .tile:not(.correct,.empty,.fixed),
+[data-view=board] #board button:not(.correct,.empty,.fixed) {background:#303640;color:white}
+[data-view=board] #board svg :is(path,line,rect) {stroke:white}
+[data-view=board] :is(.tile.correct,#board .correct) {color:#111}
+[data-view=board] .tile.empty {color:transparent}
+[data-view=board] .modal {color:var(--fg)}
+[data-view=board] .modal input {color:var(--fg)}
+[data-view=board] .modal button {color:white;background:#0045c8}
+
+/* Keep the timeline export palette independent of the preview. */
+[data-view=timeline] :is(aside,article,#preview.layout-2 .event) {background-color:var(--surface);border-color:#737d76}
+[data-view=timeline] :is(header span,.hint,footer,.range,.preview-label) {color:var(--soft)}
+[data-view=timeline] :is(.site-back,.date) {color:color-mix(in srgb,var(--accent) 45%,white)}
+[data-view=timeline] .secondary {background:#30463f;color:#daffed}
+[data-view=timeline] .event::before {background:color-mix(in srgb,var(--accent) 45%,white)}
+[data-view=base] :is(.panel,.card,.entry,.site-nav,.article,.project-card) {background:var(--surface);color:var(--fg)}
+
+
+[data-view=home] .puzzle-art .tiles {color:#111}
+[data-view=cube] :is(.board-switch,.layer-switch) button.active {background:#0045c8;color:white}
+[data-view=cube] .layer-switch button.has-empty::after {color:#ffab9e}
+[data-view=cube] .voxel span {color:#111}
+[data-view=cube] .scene-wrap + .scene-wrap {border-color:white}
+[data-view=cube] .hint {color:var(--soft)}
+[data-view=koi] .hero-art i:nth-child(3) {background:var(--raised)}
+[data-view=board] :is(.stats,.stats-container) {background:#0045c8;color:white}
+[data-view=board] button:disabled:not(.tile,#board button) {background:#393d44;color:#c2c8d0}
+[data-view=board] :is(.log-header,.mode-indicator,.log-entry) {color:var(--soft)}
+[data-view=board] .game-side h1 {color:var(--fg)}
+[data-view=mines] .footer-note,[data-view=puzzle] footer {
+ border-color:white;
+ background:linear-gradient(90deg,#111 13%,white 13% calc(13% + 3px),#0045c8 calc(13% + 3px) 31%,white 31% calc(31% + 3px),#cf1018 calc(31% + 3px) 77%,white 77% calc(77% + 3px),#ffdb00 calc(77% + 3px))
+}
+[data-view=flip] .stripe {background:linear-gradient(90deg,#111 15%,white 15% calc(15% + 3px),var(--red) calc(15% + 3px) 42%,white 42% calc(42% + 3px),var(--yellow) calc(42% + 3px) 57%,white 57% calc(57% + 3px),var(--blue) calc(57% + 3px))}
+[data-view=cube] footer {background:linear-gradient(90deg,#111 12%,white 12% calc(12% + 3px),#cf1018 calc(12% + 3px) 49%,white 49% calc(49% + 3px),#0045c8 calc(49% + 3px) 73%,white 73% calc(73% + 3px),#ffdb00 calc(73% + 3px))}
+

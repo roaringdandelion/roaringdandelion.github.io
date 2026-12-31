@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-view="shelf" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RD的Xbox游戏展示柜</title>
+<title>RD的Xbox游戏展示柜</title><link rel="stylesheet" href="/assets/css/back-to-top.css"><script defer src="/assets/js/back-to-top.js"></script>
 <style>
 *{box-sizing:border-box}
 
@@ -92,7 +92,7 @@ body:has(#details[open]){overflow:hidden}
 #store:hover{background:#095d0b}
 @media(max-width:480px){.details-body{padding:18px}.identity{grid-template-columns:76px 1fr;gap:12px}.identity img{align-self:start}#en-title{font-size:13px}#close{right:7px;top:7px}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sphere" viewBox="0 0 100 100"><path fill="currentColor" d="M18 12Q48 -11 82 12Q69 7 50 19Q30 7 18 12M13 17Q22 14 40 30Q5 70 16 86Q-14 54 13 17M87 17Q78 14 60 30Q95 70 84 86Q114 54 87 17M20 89Q10 78 50 40Q90 78 80 89Q50 111 20 89"/></symbol></svg>
 <main id="top">
@@ -112,7 +112,7 @@ body:has(#details[open]){overflow:hidden}
 <select id="year" aria-label="购买年份"><option value="">全部年份</option></select>
 </div>
 <div id="shelf"></div><p hidden id="empty">没有找到匹配的游戏</p></section>
-<footer><a href="#top">↑ 返回顶部</a></footer>
+<noscript><footer><a href="#top">↑ 返回顶部</a></footer></noscript>
 </main>
 <dialog id="details" aria-labelledby="cn-title">
   <div class="details-body">
