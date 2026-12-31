@@ -134,7 +134,7 @@ body:has(#details[open]){overflow:hidden}
 <template id="card"><button class="game" type="button" aria-haspopup="dialog" aria-controls="details">
 <span class="case"><span class="sleeve">
 <span class="brand" aria-hidden="true"><svg><use href="#sphere"/></svg></span>
-<img class="cover" width="480" height="720" alt="" decoding="async">
+<img class="cover" width="352" height="528" alt="" decoding="async">
 </span></span><span class="title"></span></button></template>
 <script src="data.js"></script>
 <script>
@@ -151,9 +151,16 @@ for(const year of [...new Set(gamesData.map(yearOf))].sort((a,b)=>b-a)){
   if(year) $('year').add(new Option(year+' 年',String(year)));
 }
 const cards=new Map();
-const posterUrl=g=>'./posters/'+encodeURIComponent(g.productId)+'.jpg';
+function loadCover(img,g){
+  const id=encodeURIComponent(g.productId);
+  img.onerror=()=>{
+    img.onerror=null;
+    img.src=`./posters/${id}.jpg`;
+  };
+  img.src=`./thumbs/${id}.webp`;
+}
 function showDetails(g){
-  $('detail-cover').src=posterUrl(g);
+  loadCover($('detail-cover'),g);
   $('cn-title').textContent=g.title;
   $('en-title').textContent=g.englishTitle;
   $('description').textContent=g.description;
@@ -181,8 +188,8 @@ function card(g){
 
   button.setAttribute('aria-label',g.title+' · 查看详情');
   const img=button.querySelector('img');
-  img.loading=g.id<=10?'eager':'lazy';
-  img.src=posterUrl(g);
+  img.loading='lazy';
+  loadCover(img,g);
   cards.set(g.id,button);
   return button;
 }
@@ -203,7 +210,12 @@ function render(){
   }
   $('count-label').textContent=term||year?'已匹配':'已收藏';
   $('total').textContent=list.length;
-  $('shelf').replaceChildren(...list.map(card));
+  const columns=parseInt(getComputedStyle($('shelf')).getPropertyValue('--columns'),10)||5;
+  const buttons=list.map(card);
+  buttons.forEach((button,i)=>{
+    button.querySelector('img').loading=i<columns?'eager':'lazy';
+  });
+  $('shelf').replaceChildren(...buttons);
   $('empty').hidden=!!list.length;
 }
 $('query').oninput=render;
