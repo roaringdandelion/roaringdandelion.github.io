@@ -1,4 +1,8 @@
 ---
+order: 40
+card_title: "Flip64"
+card_label: "黑白棋"
+art: "flip64"
 title: "Flip64"
 kind: "game"
 link: "/apps/flip64/"

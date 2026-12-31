@@ -1,0 +1,25 @@
+.life-cards .life-label{display:block;margin-top:5px;font-size:13px;letter-spacing:0;font-weight:650}
+.hero .rail,.life-mosaic i:first-child{background:var(--red)}
+.life-mosaic i:last-child{background:var(--yellow)}
+nav a[aria-current]{text-decoration-color:var(--red)}
+.life-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-art{aspect-ratio:2.35;container-type:inline-size}
+.game-art .tiles{width:27%;transform:rotate(-7deg)}
+.game-art .tiles i{font-size:5cqw}
+@media(max-width:760px){.life-cards{grid-template-columns:1fr}
+}
+.game-art svg{transform:rotate(-7deg)}
+.hero .rail{background:var(--yellow)}
+.life-mosaic i:first-child{background:var(--red)}
+.life-mosaic i:last-child{background:var(--blue)}
+nav a[aria-current]{text-decoration-color:var(--yellow)}
+.tools-fill{display:grid;grid-template-columns:1fr 1.5fr;grid-template-rows:1.8fr 1fr;gap:var(--line)}
+.tools-fill i:first-child{background:var(--paper);grid-column:1/-1}
+.tools-fill i:nth-child(2){background:var(--red)}
+.tools-fill i:last-child{background:var(--yellow)}
+@media(max-width:760px){.tools-fill{display:none}
+}
+.browse .rail,.mosaic i:nth-child(2){background:#000}
+
+.life-cards .card{background:var(--yellow);color:var(--ink)}
+.life-cards .card .art{background:transparent}

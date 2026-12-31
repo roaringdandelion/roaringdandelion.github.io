@@ -1,0 +1,30 @@
+<!doctype html>
+<html data-view="{{ page.section }}" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <link rel="stylesheet" href="/assets/css/corner.css">
+  {% unless page.section == 'home' %}<link rel="stylesheet" href="/assets/css/sections.css">{% endunless %}
+  <link rel="stylesheet" href="/assets/css/corner-{{ page.section }}.css">
+  <link rel="stylesheet" href="/assets/css/back-to-top.css">
+  <script defer src="/assets/js/back-to-top.js"></script>
+  <link rel="stylesheet" href="/assets/css/dark.css" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<header><nav aria-label="主导航">
+{% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.section == item.key %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>{% endfor %}
+</nav></header>
+<main>
+{% if page.heading %}
+<section class="hero">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="intro life-intro"><h1>{{ page.heading | escape }}</h1>{% if page.intro %}<p class="description">{{ page.intro | escape }}</p>{% endif %}</div>
+  <div class="mosaic life-mosaic" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+{% endif %}
+{{ content }}
+</main>
+<footer>© {{ site.time | date: '%Y' }} Roaring Dandelion's Corner</footer>
+</body>
+</html>

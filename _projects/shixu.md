@@ -1,4 +1,8 @@
 ---
+order: 10
+card_title: "Timeline"
+card_label: "时间线生成器"
+art: "shixu"
 title: "时序 · 时间线生成器"
 kind: tool
 category: "时间线工具"

@@ -1,0 +1,10 @@
+.life-mosaic i:first-child{background:var(--yellow)}
+
+.life-cards .life-label{display:block;margin-top:5px;font-size:13px;letter-spacing:0;font-weight:650}
+.browse .rail,.mosaic i:nth-child(2){background:#000}
+
+.life-cards .card{background:var(--card-bg);color:#fff}
+.life-cards .card:nth-child(1){--card-bg:#cf1018}
+.life-cards .card:nth-child(2){--card-bg:var(--yellow);color:var(--ink)}
+.life-cards .card:nth-child(3){--card-bg:var(--blue)}
+.life-cards .card .art{background:transparent}

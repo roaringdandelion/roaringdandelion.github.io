@@ -1,4 +1,8 @@
 ---
+order: 50
+card_title: "KoiKoi"
+card_label: "花牌"
+art: "koikoi"
 title: "KoiKoi"
 kind: "game"
 link: "/apps/koikoi/"

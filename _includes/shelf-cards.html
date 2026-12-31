@@ -1,0 +1,17 @@
+{% assign cards = site.projects | where: 'kind', include.kind | sort: 'order' %}
+{% for card in cards %}
+  <a class="card{% if card.art == 'koikoi' %} koikoi{% endif %}" href="{{ card.link | relative_url }}">
+  {% case card.art %}
+{% when 'shixu' %}<span class="art game-art" style="--c:var(--yellow)"><svg viewBox="0 0 120 78" aria-hidden="true"><rect x="12" y="8" width="96" height="62" fill="#fcfbf7" stroke="#111" stroke-width="4"/><path d="M37 20v40M48 23h38M48 39h29M48 55h44" stroke="#111" stroke-width="4"/><circle cx="37" cy="23" r="5" fill="#ed1018" stroke="#111" stroke-width="2"/><circle cx="37" cy="39" r="5" fill="#004de5" stroke="#111" stroke-width="2"/><circle cx="37" cy="55" r="5" fill="#ffdb00" stroke="#111" stroke-width="2"/></svg></span>
+{% when 'minesweeper' %}<span class="art game-art" style="--c:#ffdb00"><span class="tiles" aria-hidden="true"><i></i><i>1</i><i></i><i></i><i><span class="mine-flag">⚑</span></i><i>1</i><i></i><i>1</i><i></i></span></span>
+{% when 'number-puzzle' %}<span class="art game-art" style="--c:#004de5"><span class="tiles" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i></i></span></span>
+{% when 'number-puzzle-3d' %}<span class="art game-art cube-art" style="--c:#ed1018"><span class="cube-logo" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></span>
+{% when 'flip64' %}<span class="art game-art flip-art"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" fill="#f8f7f1" stroke="#111" stroke-width="4"/><path d="M26 2v96M50 2v96M74 2v96M2 26h96M2 50h96M2 74h96" stroke="#111" stroke-width="3"/><circle cx="38" cy="38" r="10" fill="#111"/><circle cx="62" cy="62" r="10" fill="#111"/><circle cx="62" cy="38" r="10" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="38" cy="62" r="10" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="62" cy="14" r="4" fill="#064cc5"/><circle cx="14" cy="38" r="4" fill="#064cc5"/></svg></span>
+{% when 'koikoi' %}<span class="art game-art koi-art" aria-hidden="true"><img loading="lazy" decoding="async" src="/apps/koikoi/cards/0-0.webp" alt=""><img loading="lazy" decoding="async" src="/apps/koikoi/cards/7-0.webp" alt=""></span>
+
+  {% else %}<span class="art" aria-hidden="true">{{ card.title | slice: 0 | escape }}</span>
+  {% endcase %}
+  <h3><span>{{ card.card_title | default: card.title | escape }}</span><span aria-hidden="true">↗</span></h3>
+  <small class="life-label">{{ card.card_label | default: card.description | escape }}</small></a>
+{% endfor %}
+{% if include.kind == "tool" and cards.size == 1 %}<div class="tools-fill" aria-hidden="true"><i></i><i></i><i></i></div>{% endif %}

@@ -1,4 +1,8 @@
 ---
+order: 30
+card_title: "3D Number Puzzle"
+card_label: "立体数字拼图"
+art: "number-puzzle-3d"
 title: "3D Number Puzzle"
 kind: "game"
 link: "/apps/number-puzzle-3d/"
